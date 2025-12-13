@@ -1,0 +1,36 @@
+{
+  "job_type": "kd_black_box_local",
+  "dataset": {
+    "template": "../easydistill/configs/chat_template/chat_template_kd.jinja",
+    "seed": 42,
+    "instruction_path": "distill_folder/train_dataset/distilqwen_train_dataset_Instruction_Following_v0.json",
+    "labeled_path": "distill_folder/train_dataset/distilqwen_train_dataset_Instruction_Following_v0_labeled.json"
+  },
+  "inference": {
+    "enable_chunked_prefill": true,
+    "seed": 777,
+    "gpu_memory_utilization": 0.9,
+    "temperature": 0.7,
+    "trust_remote_code": true,
+    "enforce_eager": false,
+    "max_model_len": 6144,
+    "max_new_tokens": 2048
+  },
+  "models": {
+    "teacher": "Qwen/Qwen2.5-7B-Instruct",
+    "student": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "training": {
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "max_length": 1536,
+    "save_steps": 500,
+    "logging_steps": 10,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "lr_scheduler_type": "cosine",
+    "output_dir": "distill_folder/results/Instruction_Following_kd/"
+  }
+}
